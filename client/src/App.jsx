@@ -8,6 +8,8 @@ import Courses from "./components/Courses"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import Careers from "./components/Carrers"
+import Testimonials from "./components/Testimonials"
+import VideoPopup from "./components/VideoPopup"
 import "./styles/App.css"
 
 function App() {
@@ -30,15 +32,16 @@ function App() {
         <VisionMission />
         <Courses/>
         <Team />
+        <Testimonials />
         <Careers/>
         <Contact /> 
 
           
       </main>
       <Footer />
+      <VideoPopup />
     </div>
   )
 }
 
 export default App
-

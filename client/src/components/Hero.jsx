@@ -9,113 +9,80 @@ const Hero = () => {
   const ctaRef = useRef(null)
 
   useEffect(() => {
-    const title = titleRef.current
-    const subtitle = subtitleRef.current
-    const cta = ctaRef.current
-
-    if (title) {
-      title.style.opacity = "0"
-      title.style.transform = "translateY(20px)"
-      setTimeout(() => {
-        title.style.transition = "opacity 0.8s ease, transform 0.8s ease"
-        title.style.opacity = "1"
-        title.style.transform = "translateY(0)"
-      }, 300)
-    }
-
-    if (subtitle) {
-      subtitle.style.opacity = "0"
-      subtitle.style.transform = "translateY(20px)"
-      setTimeout(() => {
-        subtitle.style.transition = "opacity 0.8s ease, transform 0.8s ease"
-        subtitle.style.opacity = "1"
-        subtitle.style.transform = "translateY(0)"
-      }, 600)
-    }
-
-    if (cta) {
-      cta.style.opacity = "0"
-      cta.style.transform = "translateY(20px)"
-      setTimeout(() => {
-        cta.style.transition = "opacity 0.8s ease, transform 0.8s ease"
-        cta.style.opacity = "1"
-        cta.style.transform = "translateY(0)"
-      }, 900)
-    }
+    const elements = [titleRef.current, subtitleRef.current, ctaRef.current]
+    elements.forEach((element, index) => {
+      if (!element) return
+      element.style.opacity = "0"
+      element.style.transform = "translateY(18px)"
+      window.setTimeout(() => {
+        element.style.transition = "opacity 0.7s ease, transform 0.7s ease"
+        element.style.opacity = "1"
+        element.style.transform = "translateY(0)"
+      }, 180 + index * 150)
+    })
   }, [])
 
-  const scrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId)
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" })
-    }
-  }
+  const scrollToSection = (sectionId) => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })
 
   return (
     <section id="home" className="hero">
-      {/* Background with overlay */}
-      <div className="hero-background">
-        <div className="overlay"></div>
-        <div className="background-image"></div>
-
-        {/* Animated particles */}
-        <div className="particles">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="particle"
-              style={{
-                width: `${Math.random() * 10 + 5}px`,
-                height: `${Math.random() * 10 + 5}px`,
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animationDuration: `${Math.random() * 10 + 10}s`,
-                opacity: Math.random() * 0.5 + 0.3,
-              }}
-            ></div>
-          ))}
-        </div>
+      <div className="hero-background" aria-hidden="true">
+        <div className="hero-wash" />
+        <div className="hero-grid-lines" />
+        <span className="hero-orb hero-orb-one" />
+        <span className="hero-orb hero-orb-two" />
       </div>
 
-      <div className="container hero-content">
-        <h1 ref={titleRef}>Nurturing Knowledge, Cultivating Character</h1>
-        <p ref={subtitleRef}>
-          At GurukulaVriksham Academy, we blend traditional wisdom with modern education to shape the leaders of
-          tomorrow
-        </p>
-        <div ref={ctaRef} className="cta-buttons">
-          <button className="primary-btn" onClick={() => scrollToSection("courses")}>
-            Explore Courses
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="chevron-icon"
-            >
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-          <button className="secondary-btn" onClick={() => scrollToSection("about")}>
-            Learn More
+      <div className="container hero-layout">
+        <div className="hero-content">
+          <p className="eyebrow hero-eyebrow">GurukulaViriksham · Chennai</p>
+          <h1 ref={titleRef}>Nurturing knowledge, <em>cultivating character.</em></h1>
+          <p ref={subtitleRef} className="hero-description">
+            At GurukulaVriksham Academy, we blend traditional wisdom with modern education to shape the leaders of tomorrow
+          </p>
+          <div ref={ctaRef} className="cta-buttons">
+            <button className="primary-btn" onClick={() => scrollToSection("courses")}>Explore courses <span aria-hidden="true">↗</span></button>
+            <button className="secondary-btn" onClick={() => scrollToSection("about")}>Our approach <span aria-hidden="true">↓</span></button>
+          </div>
+
+          <div className="hero-signals">
+            <div className="hero-signal">
+              <strong>10<span>+</span></strong>
+              <span>years of<br />coaching excellence</span>
+            </div>
+            <div className="hero-signal-divider" />
+            <div className="hero-signal">
+              <strong>98<span>%</span></strong>
+              <span>student<br />success rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-showcase">
+          <div className="hero-showcase-backdrop" />
+          <div className="hero-image-frame">
+            <img src="/heroBg.jpeg" alt="Teacher guiding students at GurukulaViriksham Academy" />
+            <div className="hero-image-overlay" />
+            <div className="hero-image-caption"><span>01</span><span>Wisdom in practice</span></div>
+          </div>
+          <div className="hero-floating-card">
+            <span className="floating-icon">✳</span>
+            <div><strong>Rooted here.</strong><span>Ready for everywhere.</span></div>
+          </div>
+          <button className="hero-reel-card" onClick={() => scrollToSection("testimonials")}>
+            <span className="reel-play" aria-hidden="true">▶</span>
+            <span><strong>See academy life</strong><small>Watch community stories</small></span>
+            <span className="reel-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="scroll-indicator">
-        <div className="scroll-mouse">
-          <div className="scroll-dot"></div>
-        </div>
+      <div className="container hero-footerline">
+        <span>Traditional wisdom × modern learning</span>
+        <span className="hero-scroll-hint"><i /> Scroll to explore</span>
       </div>
     </section>
   )
 }
 
 export default Hero
-

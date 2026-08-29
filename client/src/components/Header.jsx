@@ -3,118 +3,63 @@
 import { useState } from "react"
 import "../styles/Header.css"
 import logo from "../../public/logo_new_test.png"
+
+const navItems = ["Home", "About", "Vision & Mission", "Courses", "Team", "Testimonials", "Careers", "Contact"]
+
 const Header = ({ scrolled }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
+  const toggleMenu = () => setIsMenuOpen((open) => !open)
 
   const scrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId)
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" })
-      setIsMenuOpen(false)
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })
+    setIsMenuOpen(false)
   }
+
+  const getSectionId = (item) => item.toLowerCase().replace(/\s+/g, "-")
 
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      <div className="container">
-        <div className="header-content">
-          <div className="logo">
-            <img src={logo} alt="GurukulaViriksham Logo" className="logo-image" />
+      <div className="container header-inner">
+        <a className="logo" href="#home" onClick={(event) => { event.preventDefault(); scrollToSection("home") }}>
+          <img src={logo} alt="GurukulaViriksham Academy" className="logo-image" />
+          <span className="brand-copy">
             <span className="logo-text">GurukulaViriksham</span>
-          </div>
+            <span className="logo-subtitle">Academy · Chennai</span>
+          </span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <nav className="desktop-nav">
-            <ul>
-              {["Home", "About", "Vision & Mission", "Courses", "Team", "Careers", "Contact"].map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      scrollToSection(item.toLowerCase().replace(/\s+/g, "-"))
-                    }}
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <button className="enroll-btn" onClick={(e) => {
-                        e.preventDefault()
-                        scrollToSection("contact")
-                      }}>
-              Enroll Now
-            </button>
-          </nav>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item}>
+                <a href={`#${getSectionId(item)}`} onClick={(event) => { event.preventDefault(); scrollToSection(getSectionId(item)) }}>
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button className="enroll-btn" onClick={() => scrollToSection("contact")}>Enroll now <span aria-hidden="true">↗</span></button>
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle Menu">
-            {isMenuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            )}
-          </button>
-        </div>
+        <button className="mobile-menu-btn" onClick={toggleMenu} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen}>
+          <span />
+          <span />
+        </button>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="mobile-nav">
-            <nav>
+            <nav aria-label="Mobile navigation">
               <ul>
-                {["Home", "About", "Vision & Mission", "Courses", "Team", "Careers", "Contact"].map((item) => (
+                {navItems.map((item) => (
                   <li key={item}>
-                    <a
-                      href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                      onClick={(e) => {
-                        e.preventDefault()
-                        scrollToSection(item.toLowerCase().replace(/\s+/g, "-"))
-                      }}
-                    >
-                      {item}
+                    <a href={`#${getSectionId(item)}`} onClick={(event) => { event.preventDefault(); scrollToSection(getSectionId(item)) }}>
+                      <span>{item}</span><span aria-hidden="true">↗</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <button className="enroll-btn mobile" 
-              onClick={(e) => {
-                        e.preventDefault()
-                        scrollToSection("contact")
-                      }}>
-                Enroll Now
-              </button>
+              <button className="enroll-btn mobile" onClick={() => scrollToSection("contact")}>Start a conversation <span aria-hidden="true">↗</span></button>
             </nav>
           </div>
         )}
